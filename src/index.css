@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * NÃO edite as cores aqui: elas vêm de src/config/marca.ts.
+ * O plugin "landing-marca" (vite.config.ts) injeta as variáveis --marca-* no <head>,
+ * e este arquivo as transforma em utilitários do Tailwind:
+ *   bg-primaria, text-primaria-700, bg-destaque-100, rounded-marca, rounded-botao,
+ *   shadow-marca, font-titulo...
+ */
+
+/* Modo escuro controlado por data-tema no <html> (veja marca.estilo.tema) */
+@custom-variant dark (&:where([data-tema="escuro"], [data-tema="escuro"] *));
+
+@theme inline {
+  --font-sans: var(--marca-fonte-texto);
+  --font-titulo: var(--marca-fonte-titulos);
+
+  /* Escala gerada a partir da cor primária */
+  --color-primaria: var(--marca-primaria);
+  --color-primaria-50: color-mix(in oklab, var(--marca-primaria) 6%, white);
+  --color-primaria-100: color-mix(in oklab, var(--marca-primaria) 12%, white);
+  --color-primaria-200: color-mix(in oklab, var(--marca-primaria) 25%, white);
+  --color-primaria-300: color-mix(in oklab, var(--marca-primaria) 45%, white);
+  --color-primaria-400: color-mix(in oklab, var(--marca-primaria) 70%, white);
+  --color-primaria-500: var(--marca-primaria);
+  --color-primaria-600: color-mix(in oklab, var(--marca-primaria) 85%, black);
+  --color-primaria-700: color-mix(in oklab, var(--marca-primaria) 70%, black);
+  --color-primaria-800: color-mix(in oklab, var(--marca-primaria) 55%, black);
+  --color-primaria-900: color-mix(in oklab, var(--marca-primaria) 40%, black);
+  --color-primaria-950: color-mix(in oklab, var(--marca-primaria) 25%, black);
+  --color-sobre-primaria: var(--marca-texto-sobre-primaria);
+
+  /* Escala da cor de destaque */
+  --color-destaque: var(--marca-destaque);
+  --color-destaque-50: color-mix(in oklab, var(--marca-destaque) 6%, white);
+  --color-destaque-100: color-mix(in oklab, var(--marca-destaque) 12%, white);
+  --color-destaque-200: color-mix(in oklab, var(--marca-destaque) 25%, white);
+  --color-destaque-300: color-mix(in oklab, var(--marca-destaque) 45%, white);
+  --color-destaque-500: var(--marca-destaque);
+  --color-destaque-700: color-mix(in oklab, var(--marca-destaque) 70%, black);
+  --color-destaque-900: color-mix(in oklab, var(--marca-destaque) 40%, black);
+  --color-sobre-destaque: var(--marca-texto-sobre-destaque);
+
+  --radius-marca: var(--marca-raio);
+  --radius-botao: var(--marca-raio-botao);
+  --shadow-marca: var(--marca-sombra);
+}
+
+@theme {
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-flutuar: flutuar 14s ease-in-out infinite;
+
+  @keyframes flutuar {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, 1.5rem, 0) scale(1.05);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--marca-primaria);
+    outline-offset: 2px;
+  }
+
+  /* Respeita quem pediu menos movimento no sistema operacional */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
